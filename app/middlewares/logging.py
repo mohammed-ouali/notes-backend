@@ -3,7 +3,6 @@ import uuid
 from fastapi import Request
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.responses import Response
-from loguru import logger
 
 
 class LoggingMiddleware(BaseHTTPMiddleware):
@@ -20,7 +19,7 @@ class LoggingMiddleware(BaseHTTPMiddleware):
         response.headers["X-Request-ID"] = request_id
 
         client_host = request.client.host if request.client else "unknown"
-        logger.info(
+        print(
             f'{client_host} - "{request.method} {request.url.path}" '
             f"{response.status_code} - {process_time:.4f}s"
         )

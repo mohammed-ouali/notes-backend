@@ -4,18 +4,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.exceptions import DomainException
 from app.core.config import settings
-from app.core.logging import setup_logging
 from app.core.storage import Storage
 from app.api.v1.router import api_router
 from app.middlewares.logging import LoggingMiddleware
-from app.middlewares.security import SecurityHeadersMiddleware
 from app.core.exception_handlers import (
     domain_exception_handler,
     validation_exception_handler,
     unhandled_exception_handler,
 )
-
-setup_logging()
 
 storage = Storage()
 storage.create_bucket_if_not_exists()
@@ -25,7 +21,7 @@ app = FastAPI(
     description=(
         "A REST API for managing notes, folders, and file attachments, with "
         "account registration and token-based authentication. Protected "
-        "resources require authentication."
+        "resources require authorization."
     ),
     version=settings.api_version,
     openapi_tags=[
@@ -57,7 +53,6 @@ app.add_exception_handler(DomainException, domain_exception_handler)
 app.add_exception_handler(RequestValidationError, validation_exception_handler)
 app.add_exception_handler(Exception, unhandled_exception_handler)
 
-app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(LoggingMiddleware)
 app.add_middleware(
     CORSMiddleware,

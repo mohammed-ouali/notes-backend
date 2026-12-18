@@ -4,8 +4,6 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from loguru import logger
-
 from app.core.exceptions import (
     ProblemDetails,
     DomainException,
@@ -73,9 +71,6 @@ async def validation_exception_handler(
 async def unhandled_exception_handler(
         request: Request, exception: Exception
 ) -> JSONResponse:
-
-    logger.exception(f"Unhandled exception on {request.url.path}")
-
     problem = ProblemDetails(
         type="about:blank",
         title="Internal Server Error",

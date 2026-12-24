@@ -1,10 +1,8 @@
 from fastapi import APIRouter
 
-from app.api.v1.routers import (
-    users,
-    folders,
-    notes,
-    auth
+from app.api.routers import auth, folders, notes
+from app.api.routers import (
+    users
 )
 
 api_router = APIRouter()

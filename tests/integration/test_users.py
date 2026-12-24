@@ -74,7 +74,7 @@ class TestChangePassword:
         }
 
         response = await async_client.post(
-            "/api/v1/users/me/change-password",
+            "/api/users/me/change-password",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -93,7 +93,7 @@ class TestChangePassword:
         }
 
         response = await async_client.post(
-            "/api/v1/users/me/change-password",
+            "/api/users/me/change-password",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -111,7 +111,7 @@ class TestChangePassword:
         }
 
         response = await async_client.post(
-            "/api/v1/users/me/change-password",
+            "/api/users/me/change-password",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -124,7 +124,7 @@ class TestChangePassword:
         test_user: User,
     ):
         response = await async_client.post(
-            "/api/v1/users/me/change-password",
+            "/api/users/me/change-password",
             headers=get_auth_headers(test_user),
             json={},
         )
@@ -143,7 +143,7 @@ class TestChangePassword:
         }
 
         response = await async_client.post(
-            "/api/v1/users/me/change-password",
+            "/api/users/me/change-password",
             headers=get_auth_headers(inactive_test_user),
             json=payload,
         )
@@ -160,7 +160,7 @@ class TestDeleteCurrentUser:
         test_user: User,
     ):
         response = await async_client.delete(
-            "/api/v1/users/me",
+            "/api/users/me",
             headers=get_auth_headers(test_user),
         )
 
@@ -182,14 +182,14 @@ class TestDeleteCurrentUser:
         headers = get_auth_headers(test_user)
 
         response = await async_client.delete(
-            "/api/v1/users/me",
+            "/api/users/me",
             headers=headers,
         )
 
         assert response.status_code == status.HTTP_204_NO_CONTENT
 
         response = await async_client.get(
-            "/api/v1/users/me",
+            "/api/users/me",
             headers=headers,
         )
 
@@ -201,7 +201,7 @@ class TestDeleteCurrentUser:
         inactive_test_user: User,
     ):
         response = await async_client.delete(
-            "/api/v1/users/me",
+            "/api/users/me",
             headers=get_auth_headers(inactive_test_user),
         )
 

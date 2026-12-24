@@ -1,5 +1,5 @@
 services:
-  db:
+  database:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
@@ -9,14 +9,14 @@ services:
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - database_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
 
-  minio:
+  storage:
     image: cgr.dev/chainguard/minio:latest
     command: server /data --console-address ":9001"
     restart: unless-stopped
@@ -27,7 +27,7 @@ services:
       - "127.0.0.1:9000:9000"
       - "127.0.0.1:9001:9001"
     volumes:
-      - minio_data:/data
+      - storage_data:/data
 
   api:
     build: .
@@ -35,22 +35,20 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-notes}
-      MINIO_ENDPOINT: minio:9000
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@database:5432/${POSTGRES_DB:-notes}
+      MINIO_ENDPOINT: storage:9000
       MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
       MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
       MINIO_BUCKET_NAME: ${MINIO_BUCKET_NAME:-attachments}
       MINIO_SECURE: "false"
     ports:
       - "127.0.0.1:8000:8000"
-    volumes:
-      - ./logs:/app/logs
     depends_on:
-      db:
+      database:
         condition: service_healthy
-      minio:
+      storage:
         condition: service_started
 
 volumes:
-  postgres_data:
-  minio_data:
+  database_data:
+  storage_data:

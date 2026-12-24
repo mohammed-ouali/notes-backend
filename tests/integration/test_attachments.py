@@ -138,7 +138,7 @@ class TestGetAttachments:
         test_note: Note,
     ):
         response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
         )
 
@@ -153,7 +153,7 @@ class TestGetAttachments:
         test_note: Note,
     ):
         upload_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(),
         )
@@ -163,7 +163,7 @@ class TestGetAttachments:
         attachment = upload_response.json()
 
         response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
         )
 
@@ -184,7 +184,7 @@ class TestGetAttachments:
         test_note: Note,
     ):
         response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
         )
 
         assert response.status_code == status.HTTP_401_UNAUTHORIZED
@@ -196,7 +196,7 @@ class TestGetAttachments:
         test_user: User,
     ):
         response = await async_client.get(
-            "/api/v1/notes/999999/attachments",
+            "/api/notes/999999/attachments",
             headers=get_auth_headers(test_user),
         )
 
@@ -210,7 +210,7 @@ class TestGetAttachments:
         other_test_note: Note,
     ):
         response = await async_client.get(
-            f"/api/v1/notes/{other_test_note.id}/attachments",
+            f"/api/notes/{other_test_note.id}/attachments",
             headers=get_auth_headers(test_user),
         )
 
@@ -224,7 +224,7 @@ class TestGetAttachments:
         test_note: Note,
     ):
         response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(inactive_test_user),
         )
 
@@ -243,7 +243,7 @@ class TestGetAttachment:
         content = b"%PDF-1.7\\nPDF file content"
 
         upload_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(content=content),
         )
@@ -253,7 +253,7 @@ class TestGetAttachment:
         attachment = upload_response.json()
 
         response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}/attachments/{attachment['id']}",
+            f"/api/notes/{test_note.id}/attachments/{attachment['id']}",
             headers=get_auth_headers(test_user),
         )
 
@@ -273,7 +273,7 @@ class TestGetAttachment:
         test_note: Note,
     ):
         response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}/attachments/999999",
+            f"/api/notes/{test_note.id}/attachments/999999",
             headers=get_auth_headers(test_user),
         )
 
@@ -298,7 +298,7 @@ class TestGetAttachment:
         await db_session.refresh(other_note)
 
         upload_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(),
         )
@@ -308,7 +308,7 @@ class TestGetAttachment:
         attachment_id = upload_response.json()["id"]
 
         response = await async_client.get(
-            f"/api/v1/notes/{other_note.id}/attachments/{attachment_id}",
+            f"/api/notes/{other_note.id}/attachments/{attachment_id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -323,7 +323,7 @@ class TestGetAttachment:
         other_test_note: Note,
     ):
         upload_response = await async_client.post(
-            f"/api/v1/notes/{other_test_note.id}/attachments",
+            f"/api/notes/{other_test_note.id}/attachments",
             headers=get_auth_headers(other_test_user),
             files=make_file(),
         )
@@ -333,7 +333,7 @@ class TestGetAttachment:
         attachment_id = upload_response.json()["id"]
 
         response = await async_client.get(
-            f"/api/v1/notes/{other_test_note.id}/attachments/{attachment_id}",
+            f"/api/notes/{other_test_note.id}/attachments/{attachment_id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -346,7 +346,7 @@ class TestGetAttachment:
         test_note: Note,
     ):
         response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}/attachments/1",
+            f"/api/notes/{test_note.id}/attachments/1",
         )
 
         assert response.status_code == status.HTTP_401_UNAUTHORIZED
@@ -359,7 +359,7 @@ class TestGetAttachment:
         test_note: Note,
     ):
         response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}/attachments/1",
+            f"/api/notes/{test_note.id}/attachments/1",
             headers=get_auth_headers(inactive_test_user),
         )
 
@@ -378,7 +378,7 @@ class TestUploadAttachment:
         content = b"%PDF-1.7\\ntest PDF content"
 
         response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(
                 filename="document.pdf",
@@ -404,7 +404,7 @@ class TestUploadAttachment:
         test_note: Note,
     ):
         response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             files=make_file(),
         )
 
@@ -417,7 +417,7 @@ class TestUploadAttachment:
         test_user: User,
     ):
         response = await async_client.post(
-            "/api/v1/notes/999999/attachments",
+            "/api/notes/999999/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(),
         )
@@ -432,7 +432,7 @@ class TestUploadAttachment:
         other_test_note: Note,
     ):
         response = await async_client.post(
-            f"/api/v1/notes/{other_test_note.id}/attachments",
+            f"/api/notes/{other_test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(),
         )
@@ -446,7 +446,7 @@ class TestUploadAttachment:
         test_note: Note,
     ):
         response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
         )
 
@@ -462,7 +462,7 @@ class TestUploadAttachment:
         content = b"%PDF-" + b"x" * (settings.max_attachment_size_bytes + 1 - len(b"%PDF-"))
 
         response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(
                 filename="large.pdf",
@@ -482,7 +482,7 @@ class TestUploadAttachment:
         content = b"%PDF-" + b"x" * (settings.max_attachment_size_bytes - len(b"%PDF-"))
 
         response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(
                 filename="maximum.pdf",
@@ -506,7 +506,7 @@ class TestUploadAttachment:
         max_file_size = settings.max_attachment_size_bytes
 
         first_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(
                 filename="first.pdf",
@@ -517,7 +517,7 @@ class TestUploadAttachment:
         assert first_response.status_code == status.HTTP_201_CREATED
 
         second_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(
                 filename="second.pdf",
@@ -528,7 +528,7 @@ class TestUploadAttachment:
         assert second_response.status_code == status.HTTP_201_CREATED
 
         third_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(
                 filename="third.pdf",
@@ -551,7 +551,7 @@ class TestUploadAttachment:
         max_file_size = settings.max_attachment_size_bytes
 
         first_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(
                 filename="first.pdf",
@@ -562,7 +562,7 @@ class TestUploadAttachment:
         assert first_response.status_code == status.HTTP_201_CREATED
 
         second_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(
                 filename="second.pdf",
@@ -580,7 +580,7 @@ class TestUploadAttachment:
         test_note: Note,
     ):
         response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(
                 filename="empty.pdf",
@@ -601,7 +601,7 @@ class TestUploadAttachment:
         test_note: Note,
     ):
         response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(inactive_test_user),
             files=make_file(),
         )
@@ -620,7 +620,7 @@ class TestDeleteAttachment:
         test_note: Note,
     ):
         upload_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(),
         )
@@ -630,7 +630,7 @@ class TestDeleteAttachment:
         attachment_id = upload_response.json()["id"]
 
         response = await async_client.delete(
-            f"/api/v1/notes/{test_note.id}/attachments/{attachment_id}",
+            f"/api/notes/{test_note.id}/attachments/{attachment_id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -653,7 +653,7 @@ class TestDeleteAttachment:
         test_note: Note,
     ):
         upload_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(),
         )
@@ -663,14 +663,14 @@ class TestDeleteAttachment:
         attachment_id = upload_response.json()["id"]
 
         delete_response = await async_client.delete(
-            f"/api/v1/notes/{test_note.id}/attachments/{attachment_id}",
+            f"/api/notes/{test_note.id}/attachments/{attachment_id}",
             headers=get_auth_headers(test_user),
         )
 
         assert delete_response.status_code == status.HTTP_204_NO_CONTENT
 
         get_response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}/attachments/{attachment_id}",
+            f"/api/notes/{test_note.id}/attachments/{attachment_id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -684,7 +684,7 @@ class TestDeleteAttachment:
         test_note: Note,
     ):
         response = await async_client.delete(
-            f"/api/v1/notes/{test_note.id}/attachments/999999",
+            f"/api/notes/{test_note.id}/attachments/999999",
             headers=get_auth_headers(test_user),
         )
 
@@ -709,7 +709,7 @@ class TestDeleteAttachment:
         await db_session.refresh(other_note)
 
         upload_response = await async_client.post(
-            f"/api/v1/notes/{test_note.id}/attachments",
+            f"/api/notes/{test_note.id}/attachments",
             headers=get_auth_headers(test_user),
             files=make_file(),
         )
@@ -719,7 +719,7 @@ class TestDeleteAttachment:
         attachment_id = upload_response.json()["id"]
 
         response = await async_client.delete(
-            f"/api/v1/notes/{other_note.id}/attachments/{attachment_id}",
+            f"/api/notes/{other_note.id}/attachments/{attachment_id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -734,7 +734,7 @@ class TestDeleteAttachment:
         other_test_note: Note,
     ):
         upload_response = await async_client.post(
-            f"/api/v1/notes/{other_test_note.id}/attachments",
+            f"/api/notes/{other_test_note.id}/attachments",
             headers=get_auth_headers(other_test_user),
             files=make_file(),
         )
@@ -744,7 +744,7 @@ class TestDeleteAttachment:
         attachment_id = upload_response.json()["id"]
 
         response = await async_client.delete(
-            f"/api/v1/notes/{other_test_note.id}/attachments/{attachment_id}",
+            f"/api/notes/{other_test_note.id}/attachments/{attachment_id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -757,7 +757,7 @@ class TestDeleteAttachment:
         test_note: Note,
     ):
         response = await async_client.delete(
-            f"/api/v1/notes/{test_note.id}/attachments/1",
+            f"/api/notes/{test_note.id}/attachments/1",
         )
 
         assert response.status_code == status.HTTP_401_UNAUTHORIZED
@@ -770,7 +770,7 @@ class TestDeleteAttachment:
         test_note: Note,
     ):
         response = await async_client.delete(
-            f"/api/v1/notes/{test_note.id}/attachments/1",
+            f"/api/notes/{test_note.id}/attachments/1",
             headers=get_auth_headers(inactive_test_user),
         )
 

@@ -35,6 +35,7 @@ class Storage:
             raise StorageError(f"Failed to initialize storage bucket: {self.bucket_name}") from exception
 
     async def upload(self, object_key: str, data: bytes, content_type: str) -> None:
+        await asyncio.to_thread(self.create_bucket_if_not_exists)
         try:
             await asyncio.to_thread(self.client.put_object, self.bucket_name, object_key, BytesIO(data), len(data), content_type)
 

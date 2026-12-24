@@ -1,18 +1,18 @@
-# Notes Backend
+# Notes API
 
-A REST API for managing notes, folders, and file attachments, with account registration and token-based authentication. 
-Protected resources require authorization.
+### An asynchronous REST API built with FastAPI for managing hierarchical folders, notes, and validated file attachments. It includes JWT access/refresh authentication, Argon2 password hashing, ownership-enforced authorization, and S3-compatible object storage via MinIO.
 
 ## Tech Stack
 
-- **API:** FastAPI, Pydantic, Uvicorn
-- **Database:** PostgreSQL, SQLAlchemy 2 (async), Alembic
-- **Authentication:** JWT access and refresh tokens, Argon2 password hashing
-- **Object storage:** MinIO (S3-compatible)
-- **Testing:** Pytest, pytest-asyncio
-- **Deployment:** Docker, Docker Compose
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=flat-square)
+![MinIO](https://img.shields.io/badge/MinIO-C72E49?style=flat-square&logo=minio&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-## Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
@@ -32,7 +32,7 @@ flowchart TD
     StorageAdapter --> MinIO
 ```
 
-## Data Model
+## Entity Relationship Diagram
 
 ```mermaid
 erDiagram
@@ -72,92 +72,22 @@ erDiagram
     }
 ```
 
-## API Overview
+## Local Setup
 
-All endpoints are versioned under `/api/v1`.
-
-| Area | Endpoints |
-|---|---|
-| Authentication | `POST /auth/register`, `POST /auth/login`, `POST /auth/refresh` |
-| User | `GET /users/me`, `POST /users/me/change-password`, `DELETE /users/me` |
-| Notes | `GET/POST /notes`, `GET/PUT/DELETE /notes/{note_id}` |
-| Folders | `GET/POST /folders`, `GET/PATCH/DELETE /folders/{folder_id}`, `GET /folders/{folder_id}/children`, `GET /folders/{folder_id}/notes` |
-| Attachments | `GET/POST /notes/{note_id}/attachments`, `GET/DELETE /notes/{note_id}/attachments/{attachment_id}` |
-
-Notes and folders listing endpoints support pagination, search, and sorting. Notes can be filtered by folder. Folder operations validate ownership and prevent invalid or circular parent relationships.
-
-### Attachments
-
-Supported content types:
-
-- `image/png`
-- `image/jpeg`
-- `application/pdf`
-
-Uploads are checked against content type, file signature, per-file size limit, and per-note aggregate size limit. Access to an attachment is authorized through ownership of its parent note.
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3
-- PostgreSQL
-- MinIO
-- Docker Engine or Docker Desktop with Docker Compose
-
-### Environment Configuration
-
-Create a local `.env` file using the configuration expected by `app/core/config.py`. Set the database URL, JWT secret, and MinIO endpoint and credentials.
-
-Example database URL:
-
-```text
-postgresql+asyncpg://username:password@localhost:5432/notes
-```
-
-Use the environment variables and port mappings defined in the repository's Docker Compose configuration.
-
-### Run with Docker Compose
-
-From the repository root:
+Configure `.env` with your PostgreSQL credentials, JWT secret, and MinIO settings then run:
 
 ```bash
-docker compose up --build
+docker compose up -d --build
 ```
 
-View service logs:
+- **Swagger UI:** http://localhost:8000/docs
+- **ReDoc:** http://localhost:8000/redoc
+- **OpenAPI Spec:** http://localhost:8000/openapi.json
 
-```bash
-docker compose logs -f
-```
-
-Stop services without deleting persisted volumes:
-
-```bash
-docker compose down
-```
-
-## API Documentation
-
-When the API is running:
-
-- **Swagger UI:** [http://localhost:8000/docs](http://localhost:8000/docs)
-- **ReDoc:** [http://localhost:8000/redoc](http://localhost:8000/redoc)
-- **OpenAPI schema:** [http://localhost:8000/openapi.json](http://localhost:8000/openapi.json)
-
-## Testing
-
-Run the complete test suite:
+## Tests
 
 ```bash
 pytest -q
-```
-
-Run test groups separately:
-
-```bash
 pytest tests/unit -q
 pytest tests/integration -q
 ```
-
-Integration tests require a configured test database. Check `tests/conftest.py` and the test environment before running them. Never point tests at production data.

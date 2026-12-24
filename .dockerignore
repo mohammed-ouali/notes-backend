@@ -1,19 +1,29 @@
-
-.git
-.github
-.venv
-venv
-__pycache__
-*.py[cod]
-.pytest_cache
-.mypy_cache
-.ruff_cache
-.coverage
-htmlcov
+# Git & local env
+.git/
+.gitignore
 .env
 .env.*
 !.env.example
-.idea
-.vscode
-*.log
-logs/
+
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.pyre/
+
+# Tests, docs & compose files
+tests/
+README.md
+compose.yml
+Dockerfile*
+.dockerignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

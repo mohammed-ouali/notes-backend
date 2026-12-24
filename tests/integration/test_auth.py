@@ -50,7 +50,7 @@ class TestRegisterEndpoint:
         }
 
         response = await async_client.post(
-            "/api/v1/auth/register", json=payload
+            "/api/auth/register", json=payload
         )
 
         assert response.status_code == status.HTTP_201_CREATED
@@ -68,7 +68,7 @@ class TestRegisterEndpoint:
         }
 
         response = await async_client.post(
-            "/api/v1/auth/register", json=payload
+            "/api/auth/register", json=payload
         )
 
         assert response.status_code == status.HTTP_409_CONFLICT
@@ -80,7 +80,7 @@ class TestRegisterEndpoint:
         }
 
         response = await async_client.post(
-            "/api/v1/auth/register", json=payload
+            "/api/auth/register", json=payload
         )
 
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
@@ -100,7 +100,7 @@ class TestLoginEndpoint:
         }
 
         response = await async_client.post(
-            "/api/v1/auth/login",
+            "/api/auth/login",
             json=payload,
         )
 
@@ -121,7 +121,7 @@ class TestLoginEndpoint:
         }
 
         response = await async_client.post(
-            "/api/v1/auth/login",
+            "/api/auth/login",
             json=payload,
         )
 
@@ -137,7 +137,7 @@ class TestLoginEndpoint:
         }
 
         response = await async_client.post(
-            "/api/v1/auth/login",
+            "/api/auth/login",
             json=payload,
         )
 
@@ -155,7 +155,7 @@ class TestLoginEndpoint:
         }
 
         response = await async_client.post(
-            "/api/v1/auth/login",
+            "/api/auth/login",
             json=payload,
         )
 
@@ -178,7 +178,7 @@ class TestRefreshEndpoint:
         }
 
         response = await async_client.post(
-            "/api/v1/auth/refresh",
+            "/api/auth/refresh",
             json=payload,
         )
 
@@ -197,7 +197,7 @@ class TestRefreshEndpoint:
         }
 
         response = await async_client.post(
-            "/api/v1/auth/refresh",
+            "/api/auth/refresh",
             json=payload,
         )
 
@@ -217,7 +217,7 @@ class TestRefreshEndpoint:
         }
 
         response = await async_client.post(
-            "/api/v1/auth/refresh",
+            "/api/auth/refresh",
             json=payload,
         )
 

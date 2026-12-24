@@ -124,7 +124,7 @@ class TestCreateNote:
         }
 
         response = await async_client.post(
-            "/api/v1/notes",
+            "/api/notes",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -148,7 +148,7 @@ class TestCreateNote:
         }
 
         response = await async_client.post(
-            "/api/v1/notes",
+            "/api/notes",
             json=payload,
         )
 
@@ -165,7 +165,7 @@ class TestCreateNote:
         }
 
         response = await async_client.post(
-            "/api/v1/notes",
+            "/api/notes",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -184,7 +184,7 @@ class TestCreateNote:
         }
 
         response = await async_client.post(
-            "/api/v1/notes",
+            "/api/notes",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -202,7 +202,7 @@ class TestCreateNote:
         }
 
         response = await async_client.post(
-            "/api/v1/notes",
+            "/api/notes",
             headers=get_auth_headers(inactive_test_user),
             json=payload,
         )
@@ -234,7 +234,7 @@ class TestGetNotes:
         await db_session.commit()
 
         response = await async_client.get(
-            "/api/v1/notes",
+            "/api/notes",
             headers=get_auth_headers(test_user),
         )
 
@@ -251,7 +251,7 @@ class TestGetNotes:
         test_user: User,
     ):
         response = await async_client.get(
-            "/api/v1/notes",
+            "/api/notes",
             headers=get_auth_headers(test_user),
         )
 
@@ -281,7 +281,7 @@ class TestGetNotes:
         await db_session.commit()
 
         response = await async_client.get(
-            "/api/v1/notes?page=1&limit=2",
+            "/api/notes?page=1&limit=2",
             headers=get_auth_headers(test_user),
         )
 
@@ -316,7 +316,7 @@ class TestGetNotes:
         await db_session.commit()
 
         response = await async_client.get(
-            "/api/v1/notes?q=Python",
+            "/api/notes?q=Python",
             headers=get_auth_headers(test_user),
         )
 
@@ -352,7 +352,7 @@ class TestGetNotes:
         await db_session.commit()
 
         response = await async_client.get(
-            "/api/v1/notes?sort_by=created_at&order=desc",
+            "/api/notes?sort_by=created_at&order=desc",
             headers=get_auth_headers(test_user),
         )
 
@@ -387,7 +387,7 @@ class TestGetNotes:
         await db_session.commit()
 
         response = await async_client.get(
-            f"/api/v1/notes?folder_id={test_folder.id}",
+            f"/api/notes?folder_id={test_folder.id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -408,7 +408,7 @@ class TestGetNote:
         test_note: Note,
     ):
         response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}",
+            f"/api/notes/{test_note.id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -427,7 +427,7 @@ class TestGetNote:
         test_user: User,
     ):
         response = await async_client.get(
-            "/api/v1/notes/999999",
+            "/api/notes/999999",
             headers=get_auth_headers(test_user),
         )
 
@@ -451,7 +451,7 @@ class TestGetNote:
         await db_session.refresh(note)
 
         response = await async_client.get(
-            f"/api/v1/notes/{note.id}",
+            f"/api/notes/{note.id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -472,7 +472,7 @@ class TestUpdateNote:
         }
 
         response = await async_client.put(
-            f"/api/v1/notes/{test_note.id}",
+            f"/api/notes/{test_note.id}",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -491,7 +491,7 @@ class TestUpdateNote:
         test_note: Note,
     ):
         response = await async_client.put(
-            f"/api/v1/notes/{test_note.id}",
+            f"/api/notes/{test_note.id}",
             headers=get_auth_headers(test_user),
             json={},
         )
@@ -509,7 +509,7 @@ class TestUpdateNote:
         }
 
         response = await async_client.put(
-            f"/api/v1/notes/{test_note.id}",
+            f"/api/notes/{test_note.id}",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -534,7 +534,7 @@ class TestUpdateNote:
         await db_session.refresh(note)
 
         response = await async_client.put(
-            f"/api/v1/notes/{note.id}",
+            f"/api/notes/{note.id}",
             headers=get_auth_headers(test_user),
             json={
                 "title": "Hacked",
@@ -553,14 +553,14 @@ class TestDeleteNote:
         test_note: Note,
     ):
         response = await async_client.delete(
-            f"/api/v1/notes/{test_note.id}",
+            f"/api/notes/{test_note.id}",
             headers=get_auth_headers(test_user),
         )
 
         assert response.status_code == status.HTTP_204_NO_CONTENT
 
         response = await async_client.get(
-            f"/api/v1/notes/{test_note.id}",
+            f"/api/notes/{test_note.id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -572,7 +572,7 @@ class TestDeleteNote:
         test_user: User,
     ):
         response = await async_client.delete(
-            "/api/v1/notes/999999",
+            "/api/notes/999999",
             headers=get_auth_headers(test_user),
         )
 
@@ -596,7 +596,7 @@ class TestDeleteNote:
         await db_session.refresh(note)
 
         response = await async_client.delete(
-            f"/api/v1/notes/{note.id}",
+            f"/api/notes/{note.id}",
             headers=get_auth_headers(test_user),
         )
 

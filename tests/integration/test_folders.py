@@ -97,7 +97,7 @@ class TestCreateFolder:
         payload = {"name": "New Folder"}
 
         response = await async_client.post(
-            "/api/v1/folders",
+            "/api/folders",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -117,7 +117,7 @@ class TestCreateFolder:
         payload = {"name": "Child Folder", "parent_id": test_folder.id}
 
         response = await async_client.post(
-            "/api/v1/folders",
+            "/api/folders",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -135,7 +135,7 @@ class TestCreateFolder:
         test_folder: Folder,
     ):
         response = await async_client.post(
-            "/api/v1/folders",
+            "/api/folders",
             headers=get_auth_headers(test_user),
             json={"name": test_folder.name},
         )
@@ -148,7 +148,7 @@ class TestCreateFolder:
         test_user: User,
     ):
         response = await async_client.post(
-            "/api/v1/folders",
+            "/api/folders",
             headers=get_auth_headers(test_user),
             json={"name": "New Folder", "parent_id": 999999},
         )
@@ -161,7 +161,7 @@ class TestCreateFolder:
         inactive_test_user: User,
     ):
         response = await async_client.post(
-            "/api/v1/folders",
+            "/api/folders",
             headers=get_auth_headers(inactive_test_user),
             json={"name": "New Folder"},
         )
@@ -185,7 +185,7 @@ class TestGetFolders:
         await db_session.commit()
 
         response = await async_client.get(
-            "/api/v1/folders",
+            "/api/folders",
             headers=get_auth_headers(test_user),
         )
 
@@ -200,7 +200,7 @@ class TestGetFolders:
         test_user: User,
     ):
         response = await async_client.get(
-            "/api/v1/folders",
+            "/api/folders",
             headers=get_auth_headers(test_user),
         )
 
@@ -224,7 +224,7 @@ class TestGetFolders:
         await db_session.commit()
 
         response = await async_client.get(
-            "/api/v1/folders?page=1&limit=2",
+            "/api/folders?page=1&limit=2",
             headers=get_auth_headers(test_user),
         )
 
@@ -250,7 +250,7 @@ class TestGetFolders:
         await db_session.commit()
 
         response = await async_client.get(
-            "/api/v1/folders?q=Python",
+            "/api/folders?q=Python",
             headers=get_auth_headers(test_user),
         )
 
@@ -274,7 +274,7 @@ class TestGetFolders:
         await db_session.commit()
 
         response = await async_client.get(
-            "/api/v1/folders?sort_by=name&order=asc",
+            "/api/folders?sort_by=name&order=asc",
             headers=get_auth_headers(test_user),
         )
 
@@ -292,7 +292,7 @@ class TestGetFolder:
         test_folder: Folder,
     ):
         response = await async_client.get(
-            f"/api/v1/folders/{test_folder.id}",
+            f"/api/folders/{test_folder.id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -309,7 +309,7 @@ class TestGetFolder:
         test_user: User,
     ):
         response = await async_client.get(
-            "/api/v1/folders/999999",
+            "/api/folders/999999",
             headers=get_auth_headers(test_user),
         )
 
@@ -328,7 +328,7 @@ class TestGetFolder:
         await db_session.refresh(folder)
 
         response = await async_client.get(
-            f"/api/v1/folders/{folder.id}",
+            f"/api/folders/{folder.id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -352,7 +352,7 @@ class TestGetFolderChildren:
         await db_session.commit()
 
         response = await async_client.get(
-            f"/api/v1/folders/{test_folder.id}/children",
+            f"/api/folders/{test_folder.id}/children",
             headers=get_auth_headers(test_user),
         )
 
@@ -369,7 +369,7 @@ class TestGetFolderChildren:
         test_user: User,
     ):
         response = await async_client.get(
-            "/api/v1/folders/999999/children",
+            "/api/folders/999999/children",
             headers=get_auth_headers(test_user),
         )
 
@@ -394,7 +394,7 @@ class TestGetFolderNotes:
         await db_session.commit()
 
         response = await async_client.get(
-            f"/api/v1/folders/{test_folder.id}/notes",
+            f"/api/folders/{test_folder.id}/notes",
             headers=get_auth_headers(test_user),
         )
 
@@ -425,7 +425,7 @@ class TestGetFolderNotes:
         await db_session.commit()
 
         response = await async_client.get(
-            f"/api/v1/folders/{test_folder.id}/notes?page=1&limit=2",
+            f"/api/folders/{test_folder.id}/notes?page=1&limit=2",
             headers=get_auth_headers(test_user),
         )
 
@@ -449,7 +449,7 @@ class TestGetFolderNotes:
         await db_session.refresh(folder)
 
         response = await async_client.get(
-            f"/api/v1/folders/{folder.id}/notes",
+            f"/api/folders/{folder.id}/notes",
             headers=get_auth_headers(test_user),
         )
 
@@ -466,7 +466,7 @@ class TestUpdateFolder:
         payload = {"name": "Updated Folder"}
 
         response = await async_client.patch(
-            f"/api/v1/folders/{test_folder.id}",
+            f"/api/folders/{test_folder.id}",
             headers=get_auth_headers(test_user),
             json=payload,
         )
@@ -483,7 +483,7 @@ class TestUpdateFolder:
         test_folder: Folder,
     ):
         response = await async_client.patch(
-            f"/api/v1/folders/{test_folder.id}",
+            f"/api/folders/{test_folder.id}",
             headers=get_auth_headers(test_user),
             json={},
         )
@@ -502,7 +502,7 @@ class TestUpdateFolder:
         await db_session.commit()
 
         response = await async_client.patch(
-            f"/api/v1/folders/{test_folder.id}",
+            f"/api/folders/{test_folder.id}",
             headers=get_auth_headers(test_user),
             json={"name": other_folder.name},
         )
@@ -516,7 +516,7 @@ class TestUpdateFolder:
         test_folder: Folder,
     ):
         response = await async_client.patch(
-            f"/api/v1/folders/{test_folder.id}",
+            f"/api/folders/{test_folder.id}",
             headers=get_auth_headers(test_user),
             json={"parent_id": test_folder.id},
         )
@@ -540,7 +540,7 @@ class TestUpdateFolder:
         await db_session.refresh(child_folder)
 
         response = await async_client.patch(
-            f"/api/v1/folders/{test_folder.id}",
+            f"/api/folders/{test_folder.id}",
             headers=get_auth_headers(test_user),
             json={"parent_id": child_folder.id},
         )
@@ -557,14 +557,14 @@ class TestDeleteFolder:
         test_folder: Folder,
     ):
         response = await async_client.delete(
-            f"/api/v1/folders/{test_folder.id}",
+            f"/api/folders/{test_folder.id}",
             headers=get_auth_headers(test_user),
         )
 
         assert response.status_code == status.HTTP_204_NO_CONTENT
 
         response = await async_client.get(
-            f"/api/v1/folders/{test_folder.id}",
+            f"/api/folders/{test_folder.id}",
             headers=get_auth_headers(test_user),
         )
 
@@ -576,7 +576,7 @@ class TestDeleteFolder:
         test_user: User,
     ):
         response = await async_client.delete(
-            "/api/v1/folders/999999",
+            "/api/folders/999999",
             headers=get_auth_headers(test_user),
         )
 
@@ -595,7 +595,7 @@ class TestDeleteFolder:
         await db_session.refresh(folder)
 
         response = await async_client.delete(
-            f"/api/v1/folders/{folder.id}",
+            f"/api/folders/{folder.id}",
             headers=get_auth_headers(test_user),
         )
 
